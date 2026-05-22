@@ -1,0 +1,100 @@
+<%- include('partials/header') %>
+
+<section class="container">
+
+  <h2>🏍️ Agendar Nueva Cita</h2>
+
+  <% if (error) { %>
+    <div class="alerta-error"><%= error %></div>
+  <% } %>
+
+  <form action="/guardar" method="POST" class="formulario">
+
+    <div class="form-seccion">
+      <h3>👤 Datos del cliente</h3>
+      <div class="form-grid">
+
+        <div class="campo">
+          <label for="nombre">Nombre completo *</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej: Carlos Ramírez" required />
+        </div>
+
+        <div class="campo">
+          <label for="telefono">Teléfono *</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="Ej: 300 123 4567" required />
+        </div>
+
+      </div>
+    </div>
+
+    <div class="form-seccion">
+      <h3>🏍️ Datos de la moto</h3>
+      <div class="form-grid">
+
+        <div class="campo">
+          <label for="moto">Marca y modelo *</label>
+          <input type="text" id="moto" name="moto" placeholder="Ej: Yamaha FZ 150" required />
+        </div>
+
+        <div class="campo">
+          <label for="placa">Placa</label>
+          <input type="text" id="placa" name="placa" placeholder="Ej: ABC123" />
+        </div>
+
+      </div>
+    </div>
+
+    <div class="form-seccion">
+      <h3>🔧 Servicio solicitado</h3>
+
+      <p class="hint">Puedes elegir uno o varios servicios</p>
+      <div class="servicios-grid">
+        <% servicios.forEach(s => { %>
+          <label class="servicio-opcion">
+            <input type="checkbox" name="servicio_ids" value="<%= s.id %>" />
+            <div class="servicio-card">
+              <strong><%= s.nombre %></strong>
+              <span class="servicio-info">⏱ <%= s.duracion %> &nbsp;|&nbsp; 💰 <%= s.precio %></span>
+            </div>
+          </label>
+        <% }) %>
+      </div>
+
+    </div>
+
+    <div class="form-seccion">
+      <h3>📅 Fecha y hora</h3>
+      <div class="form-grid">
+
+        <div class="campo">
+          <label for="fecha">Fecha *</label>
+          <input type="date" id="fecha" name="fecha" required />
+        </div>
+
+        <div class="campo">
+          <label for="hora">Hora *</label>
+          <input type="time" id="hora" name="hora" min="08:00" max="18:00" required />
+          <small>Horario: 8:00 AM – 6:00 PM</small>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="form-seccion">
+      <h3>📝 Observaciones</h3>
+      <div class="campo">
+        <textarea id="observaciones" name="observaciones" rows="3"
+          placeholder="Ej: La moto hace un ruido extraño al frenar..."></textarea>
+      </div>
+    </div>
+
+    <div class="botones">
+      <a href="/" class="btn-secundario">Cancelar</a>
+      <button type="submit" class="btn-primary">Guardar Cita</button>
+    </div>
+
+  </form>
+
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,57 @@
+
+
+<section class="container">
+
+  <div class="top-bar">
+    <h2>📋 Detalle de Cita</h2>
+    <a href="/" class="btn-secundario">← Volver</a>
+  </div>
+
+  <div class="detalle-grid">
+
+    <div class="detalle-card">
+      <h3>👤 Cliente</h3>
+      <p><strong>Nombre:</strong> <%= cita.nombre %></p>
+      <p><strong>Teléfono:</strong> <%= cita.telefono %></p>
+    </div>
+
+    <div class="detalle-card">
+      <h3>🏍️ Moto</h3>
+      <p><strong>Modelo:</strong> <%= cita.moto %></p>
+      <p><strong>Placa:</strong> <%= cita.placa %></p>
+    </div>
+
+    <div class="detalle-card">
+      <h3>🔧 Servicios</h3>
+      <% cita.servicios.forEach(s => { %>
+        <div class="servicio-detalle-item">
+          <p><strong><%= s.nombre %></strong></p>
+          <p>⏱ <%= s.duracion %> &nbsp;|&nbsp; 💰 <%= s.precio %></p>
+        </div>
+      <% }) %>
+      <p class="precio-total"><strong>Total: <%= cita.precioTotal %></strong></p>
+    </div>
+
+    <div class="detalle-card">
+      <h3>📅 Cita</h3>
+      <p><strong>Fecha:</strong> <%= cita.fecha %></p>
+      <p><strong>Hora:</strong> <%= cita.hora %></p>
+      <p><strong>Estado:</strong>
+        <span class="estado estado-<%= cita.estado.toLowerCase().replace(' ','-') %>">
+          <%= cita.estado %>
+        </span>
+      </p>
+    </div>
+
+    <% if (cita.observaciones) { %>
+    <div class="detalle-card full-width">
+      <h3>📝 Observaciones</h3>
+      <p><%= cita.observaciones %></p>
+    </div>
+    <% } %>
+
+  </div>
+
+</section>
+
+<%- include('partials/footer') %>

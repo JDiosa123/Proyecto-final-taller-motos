@@ -1,0 +1,31 @@
+[
+  {
+    "id": 1779415323657,
+    "nombre": "Juan Manuel",
+    "telefono": "3001234567",
+    "moto": "xtz 125",
+    "placa": "WWR28F",
+    "fecha": "2026-05-22",
+    "hora": "09:01",
+    "servicios": [
+      {
+        "nombre": "Mantenimiento general",
+        "duracion": "2 horas",
+        "precio": "$80.000"
+      },
+      {
+        "nombre": "Cambio de llantas",
+        "duracion": "45 min",
+        "precio": "$35.000"
+      },
+      {
+        "nombre": "Lavado y engrase",
+        "duracion": "1 hora",
+        "precio": "$20.000"
+      }
+    ],
+    "precioTotal": "$135.000",
+    "observaciones": "Siento un ruido en la parte de adelante",
+    "estado": "Listo"
+  }
+]

@@ -1,0 +1,109 @@
+<%- include('partials/header') %>
+
+<div class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h2>🔧 Bienvenido a MotoTaller</h2>
+    <p>Agenda tu cita de mantenimiento de forma rápida y sencilla</p>
+    <a href="/nueva" class="btn-hero">+ Agendar Cita</a>
+  </div>
+</div>
+
+<section class="container">
+
+  <div class="top-bar">
+    <h2>Citas del taller <span class="contador">(<%= citas.length %>)</span></h2>
+    <a href="/nueva" class="btn-primary">+ Nueva Cita</a>
+  </div>
+
+  <div class="resumen">
+    <div class="resumen-card pendiente">
+      <strong><%= citas.filter(c => c.estado === 'Pendiente').length %></strong>
+      <span>Pendientes</span>
+    </div>
+    <div class="resumen-card proceso">
+      <strong><%= citas.filter(c => c.estado === 'En proceso').length %></strong>
+      <span>En proceso</span>
+    </div>
+    <div class="resumen-card listo">
+      <strong><%= citas.filter(c => c.estado === 'Listo').length %></strong>
+      <span>Listos</span>
+    </div>
+  </div>
+
+  <% if (citas.length === 0) { %>
+
+    <div class="vacio">
+      <p>🏍️ No hay citas agendadas todavía.</p>
+      <a href="/nueva" class="btn-primary">Agendar primera cita</a>
+    </div>
+
+  <% } else { %>
+
+    <div class="tabla-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Moto</th>
+            <th>Servicio</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% citas.forEach(cita => { %>
+            <tr>
+              <td>
+                <strong><%= cita.nombre %></strong><br/>
+                <small class="text-muted"><%= cita.telefono %></small>
+              </td>
+              <td>
+                <%= cita.moto %><br/>
+                <small class="text-muted">Placa: <%= cita.placa %></small>
+              </td>
+              <td>
+                <% cita.servicios.forEach(s => { %>
+                  <span class="tag-servicio"><%= s.nombre %></span>
+                <% }) %>
+              </td>
+              <td><%= cita.fecha %></td>
+              <td><%= cita.hora %></td>
+              <td><strong><%= cita.precioTotal %></strong></td>
+              <td>
+                <span class="estado estado-<%= cita.estado.toLowerCase().replace(' ','-') %>">
+                  <%= cita.estado %>
+                </span>
+              </td>
+              <td class="acciones">
+                <a href="/detalle/<%= cita.id %>" class="btn-ver">Ver</a>
+
+                <form action="/estado/<%= cita.id %>" method="POST" style="display:inline">
+                  <select name="estado" onchange="this.form.submit()" class="select-estado">
+                    <option value="Pendiente"  <%= cita.estado === 'Pendiente'  ? 'selected' : '' %>>Pendiente</option>
+                    <option value="En proceso" <%= cita.estado === 'En proceso' ? 'selected' : '' %>>En proceso</option>
+                    <option value="Listo"      <%= cita.estado === 'Listo'      ? 'selected' : '' %>>Listo</option>
+                  </select>
+                </form>
+
+                <form action="/eliminar/<%= cita.id %>" method="POST" style="display:inline">
+                  <button type="submit" class="btn-eliminar"
+                    onclick="return confirm('¿Eliminar la cita de <%= cita.nombre %>?')">
+                    ✕
+                  </button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+  <% } %>
+
+</section>
+
+<%- include('partials/footer') %>
